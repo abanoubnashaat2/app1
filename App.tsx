@@ -4,6 +4,7 @@ import ScreenCard from './components/ScreenCard';
 import HistoryLog from './components/HistoryLog';
 import StatsHeader from './components/StatsHeader';
 import { Icons } from './components/Icon';
+import ImageEditor from './components/ImageEditor';
 
 const INITIAL_SCREENS: Screen[] = [
   { id: 1, name: 'شاشة 1 (PS5)', isActive: false, startTime: null },
@@ -17,6 +18,7 @@ const App: React.FC = () => {
   const [history, setHistory] = useState<SessionRecord[]>([]);
   const [hourlyRate, setHourlyRate] = useState<number>(50); // Default 50 EGP
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
 
   // --- Logic ---
 
@@ -128,6 +130,21 @@ const App: React.FC = () => {
                <span className="text-xs text-gray-500">ج.م</span>
             </div>
 
+            {/* AI Image Editor Button */}
+            <button
+              onClick={() => setIsEditorOpen(true)}
+              className="hidden md:flex items-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-4 py-2 rounded-lg font-bold shadow-lg shadow-purple-500/20 transition-all transform hover:scale-105"
+            >
+              <Icons.Wand size={18} />
+              <span>محرر الصور</span>
+            </button>
+            <button
+              onClick={() => setIsEditorOpen(true)}
+              className="md:hidden p-2 text-purple-400 hover:text-white"
+            >
+              <Icons.Wand size={24} />
+            </button>
+
             <button 
               onClick={() => setIsSettingsOpen(!isSettingsOpen)}
               className="md:hidden p-2 text-gray-400 hover:text-white"
@@ -178,6 +195,11 @@ const App: React.FC = () => {
         
         </div>
       </main>
+
+      {/* AI Image Editor Modal */}
+      {isEditorOpen && (
+        <ImageEditor onClose={() => setIsEditorOpen(false)} />
+      )}
     </div>
   );
 };
